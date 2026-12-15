@@ -16,8 +16,7 @@ dependencies = [
     "ovos-lang-parser",
     "ovos-date-parser",
     "psutil",
-    "numtag>=0.46.0a2",
-    "ovos-number-parser",
+    "numtag>=4.27.0a1",
 ]
 
 [project.optional-dependencies]

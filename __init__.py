@@ -4,10 +4,9 @@ import time
 
 import psutil
 from ovos_config import Configuration
-from ovos_date_parser import nice_duration
+from ovos_date_parser import nice_duration  # TODO chronologia spoken_duration
 from ovos_lang_parser import pronounce_lang
-from numtag import UnsupportedLanguageError, spell
-from ovos_number_parser import pronounce_number
+from numtag import spell
 
 from ovos_workshop.decorators import intent_handler
 from ovos_workshop.skills import OVOSSkill
@@ -106,11 +105,7 @@ class SystemDiagnosticsSkill(OVOSSkill):
 def spoken_percent(percent: float, lang: str) -> str:
     """psutil percents carry one decimal; "45.0" reads as "45"."""
     value = f"{percent:.1f}".removesuffix(".0")
-    try:
-        return spell(value, lang)[0].text
-    except UnsupportedLanguageError:
-        # numtag has no writer for this language (fa, oc)
-        return pronounce_number(float(value), lang=lang)
+    return spell(value, lang)[0].text
 
 
 def has_nvidia_gpu():

@@ -14,6 +14,7 @@ tests inject the probe result: a fake ``torch`` whose CUDA is or is not
 available, and without torch a patched ``nvidia-smi`` call. The spoken number
 is parsed back and compared with the expected value.
 """
+from fractions import Fraction
 import os
 import platform
 import re
@@ -30,7 +31,7 @@ from unittest import mock
 import psutil
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
-from ovos_number_parser import extract_number
+from numtag import Kind, tag_numbers
 from ovoscope import M2V_MULTILINGUAL_MODEL, M2V_PIPELINE, get_m2v_minicroft
 
 SKILL_ID = "ovos-skill-diagnostics.openvoiceos"
@@ -121,8 +122,10 @@ class TestM2VDiagnosticsGoldenEffect(unittest.TestCase):
         return spoken
 
     def _spoken_percent(self, text):
-        value = extract_number(text, lang=LANG)
-        self.assertIsNot(value, False, f"no number in {text!r}")
+        # TODO numtag NumberMention.number
+        values = [Fraction(m.value) for m in tag_numbers(text, LANG) if m.kind is not Kind.ORDINAL]
+        self.assertTrue(values, f"no number in {text!r}")
+        value = float(values[0]) if values[0].denominator != 1 else int(values[0])
         self.assertGreaterEqual(value, 0, text)
         self.assertLessEqual(value, 100, text)
         return value
