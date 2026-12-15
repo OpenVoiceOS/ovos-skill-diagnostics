@@ -4,10 +4,10 @@ import time
 
 import psutil
 from ovos_config import Configuration
-from ovos_date_parser import nice_duration
+from ovos_date_parser import nice_duration  # TODO chronologia spoken_duration
 from ovos_lang_parser import pronounce_lang
 from numtag import UnsupportedLanguageError, spell
-from ovos_number_parser import pronounce_number
+from ovos_number_parser import pronounce_number  # TODO numtag RBNF writers
 
 from ovos_workshop.decorators import intent_handler
 from ovos_workshop.skills import OVOSSkill
