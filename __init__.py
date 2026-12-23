@@ -6,8 +6,7 @@ import psutil
 from ovos_config import Configuration
 from ovos_date_parser import nice_duration
 from ovos_lang_parser import pronounce_lang
-from numtag import UnsupportedLanguageError, spell
-from ovos_number_parser import pronounce_number
+from numtag import spell
 
 from ovos_workshop.decorators import intent_handler
 from ovos_workshop.skills import OVOSSkill
@@ -108,9 +107,10 @@ def spoken_percent(percent: float, lang: str) -> str:
     value = f"{percent:.1f}".removesuffix(".0")
     try:
         return spell(value, lang)[0].text
-    except UnsupportedLanguageError:
-        # numtag has no writer for this language (fa, oc)
-        return pronounce_number(float(value), lang=lang)
+    except ValueError:
+        # numtag does not write the language, or its decimals (kab): the TTS
+        # engine reads the digits
+        return value
 
 
 def has_nvidia_gpu():
