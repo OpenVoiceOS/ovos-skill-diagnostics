@@ -28,9 +28,9 @@ from types import SimpleNamespace
 from unittest import mock
 
 import psutil
+from numtag import tag_numbers
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
-from ovos_number_parser import extract_number
 from ovoscope import M2V_MULTILINGUAL_MODEL, M2V_PIPELINE, get_m2v_minicroft
 
 SKILL_ID = "ovos-skill-diagnostics.openvoiceos"
@@ -121,8 +121,9 @@ class TestM2VDiagnosticsGoldenEffect(unittest.TestCase):
         return spoken
 
     def _spoken_percent(self, text):
-        value = extract_number(text, lang=LANG)
-        self.assertIsNot(value, False, f"no number in {text!r}")
+        mentions = tag_numbers(text, LANG)
+        self.assertTrue(mentions, f"no number in {text!r}")
+        value = mentions[0].number
         self.assertGreaterEqual(value, 0, text)
         self.assertLessEqual(value, 100, text)
         return value
