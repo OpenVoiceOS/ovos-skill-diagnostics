@@ -1,30 +1,57 @@
-# <img src='https://raw.githack.com/FortAwesome/Font-Awesome/master/svgs/solid/info-circle.svg' card_color='#22a7f0' width='50' height='50' style='vertical-align:bottom'/> System Diagnostics
+# System Diagnostics
+<!-- agent-hint
+covers: what the skill answers, how to install it, the first sentences to say and the configuration keys that change the answers.
+source: __init__.py, locale/en-US/, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-Report system information such as CPU usage, memory usage, and language settings.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill answers spoken questions about the device that runs it. It reports the kernel, the GPU, the CPU and memory load, the disk space, the uptime, the ovos-core version, the location and the languages.
 
-## About
+## Install
 
-The System Diagnostics skill is an [OpenVoiceOS](https://github.com/OpenVoiceOS) skill built on [ovos-workshop](https://github.com/OpenVoiceOS/ovos-workshop). It reports kernel version, CPU, memory and disk usage, uptime, GPU availability, ovos-core version, location, and language settings. Language queries use [ovos-lang-parser](https://github.com/OpenVoiceOS/ovos-lang-parser). Ask it a question by voice and it speaks back the answer.
+```bash
+uv pip install --prerelease=allow ovos-skill-diagnostics
+```
 
-## Examples
+Use `--prerelease=allow` because the stable release on PyPI does not have the disk space, uptime and ovos-core version questions.
 
-* "What is your kernel version?"
-* "Do you have a GPU?"
-* "What is your CPU usage?"
-* "How much memory are you using?"
-* "What language are you using?"
+Run the command in the environment that runs OpenVoiceOS, then restart OpenVoiceOS. The skill ID is `ovos-skill-diagnostics.openvoiceos`. To stop the load of the skill, add this ID to `skills.blacklisted_skills` in `mycroft.conf`.
 
-## Category
+## What to say
 
-**System**
+| You say | It reports | It answers |
+| :--- | :--- | :--- |
+| "what is your kernel version" | the operating system name and the kernel version | "I am running on {os_info}" |
+| "do you have a gpu" | the result of the GPU check | "yes I have a G P U" or "No, I don't have a G P U" |
+| "what is your cpu usage" | the CPU load | "I am using {cpu} per cent of my CPU" |
+| "how much memory are you using" | the memory load, then the available memory | "Current memory usage is {memory} percent", then "{memory} available out of {total}" |
+| "how much disk space is left" | the free space on the file system of `/` | "you have {free} free of {total} total" or "{free} free out of {total}" |
+| "tell me your uptime" | the time since the machine started | "I have been running for {uptime}" or "up for {uptime}" |
+| "where am i" | the city in the configuration | "Your location is {location}" |
+| "what languages do you know" | the configured languages | "My primary language is {lang}" |
 
-## Tags
+In other languages, say for example "qual é o teu kernel" (pt-PT), "Qué kernel tienes" (es-CO) or "welchen Kernel hast du" (de-DE).
 
-#system
-#diagnostics
-#hardware
-#performance
-#language
+In Persian, Polish, Russian and Swedish, a question that must name a language gives an error. See [Language names](docs/answers.md#language-names).
+
+## Settings
+
+The skill has no settings of its own. These `mycroft.conf` keys change its answers. The defaults come from [ovos-config](https://github.com/OpenVoiceOS/ovos-config).
+
+| Key | Default | Effect |
+| :--- | :--- | :--- |
+| `lang` | `"en-US"` | The primary language that the skill names. |
+| `secondary_langs` | `[]` | The extra languages that the skill names. |
+| `location.city.name` | `"Lawrence"` | The city that the two location questions speak. |
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [Voice commands](docs/voice-commands.md) | Each intent, its dialog files and the languages. |
+| [Where the answers come from](docs/answers.md) | The source of each value and the limits. |
 
 ## Credits
 
@@ -33,3 +60,7 @@ This plugin was developed by [TigreGotico](https://tigregotico.pt) for OpenVoice
 <img src="img.png" width="128"/>
 
 > This skill was funded by the Ministerio para la Transformación Digital y de la Función Pública and Plan de Recuperación, Transformación y Resiliencia, and by the EU NextGenerationEU program, within the [ILENIA](https://proyectoilenia.es) project, reference 2022/TL22/00215337.
+
+## License
+
+[Apache-2.0](LICENSE)
