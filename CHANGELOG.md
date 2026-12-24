@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1a4](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/tree/0.5.1a4) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/compare/0.5.1a3...0.5.1a4)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#109](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/pull/109) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.1a3](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/tree/0.5.1a3) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/compare/0.5.1a2...0.5.1a3)
@@ -454,10 +462,6 @@
 ## [0.0.1a1](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/tree/0.0.1a1) (2025-03-06)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/compare/V0.0.0...0.0.1a1)
-
-**Merged pull requests:**
-
-- fix:intent [\#1](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/pull/1) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [V0.0.0](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/tree/V0.0.0) (2025-03-06)
 
