@@ -34,7 +34,7 @@ Run the command in the environment that runs OpenVoiceOS, then restart OpenVoice
 
 In other languages, say for example "qual é o teu kernel" (pt-PT), "Qué kernel tienes" (es-CO) or "welchen Kernel hast du" (de-DE).
 
-In Persian, Polish, Russian and Swedish, a question that must name a language gives an error. See [Language names](docs/answers.md#language-names).
+In Persian, Polish, Russian and Swedish, a question that must name a language gives an error (issue [#105](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/issues/105)). See [Language names](docs/answers.md#language-names).
 
 ## Settings
 

@@ -28,12 +28,12 @@ This page says where each value comes from and what its limits are. The device v
 
 The skill imports `torch` and asks `torch.cuda.is_available()`. When the import fails, the skill runs `nvidia-smi`. If the command ends with no error, the answer is yes. `torch` is not a dependency of the skill.
 
-- A `torch` with no GPU support gives "no", also on a machine with an NVIDIA card. The skill does not run `nvidia-smi` then.
+- A `torch` with no GPU support gives "no", also on a machine with an NVIDIA card. The skill does not run `nvidia-smi` then (issue [#108](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/issues/108)).
 - Without `torch`, only `nvidia-smi` can give "yes".
 
 ## CPU load
 
-The skill calls `psutil.cpu_percent()` with no interval. `psutil` then gives the load since the previous call on the same thread. The `psutil` documentation says that the value of a first call has no meaning. So an answer can be zero.
+The skill calls `psutil.cpu_percent()` with no interval. `psutil` then gives the load since the previous call on the same thread. The `psutil` documentation says that the value of a first call has no meaning. So an answer can be zero (issue [#107](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/issues/107)).
 
 ## Numbers and units
 
@@ -48,7 +48,7 @@ The skill calls `psutil.cpu_percent()` with no interval. `psutil` then gives the
 
 In Kabyle, a CPU load or a memory load with a decimal keeps its digits (issue [#99](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/issues/99)).
 
-A memory size or a disk size is digits with one decimal, and a binary unit: Bytes, Kibibytes, Mebibytes, Gibibytes, Tebibytes, Pebibytes, Exbibytes, Zebibytes or Yobibytes. The unit names are in English in every locale.
+A memory size or a disk size is digits with one decimal, and a binary unit: Bytes, Kibibytes, Mebibytes, Gibibytes, Tebibytes, Pebibytes, Exbibytes, Zebibytes or Yobibytes. The unit names are in English in every locale (issue [#106](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/issues/106)).
 
 With 1 GiB free on a disk of 10 GiB, one of the two en-US answers is:
 
@@ -78,7 +78,7 @@ The skill uses three values:
 
 "what languages do you know" first says the language of the request, if it is not the primary language. It then says the primary language. It then says the extra languages, if there are some.
 
-The skill speaks each name in the language of the request. `ovos_lang_parser` has no word list that is near Persian, Polish, Russian or Swedish, and `pronounce_lang` then raises `ValueError`. In fa-IR, pl-PL, ru-RU and sv-SE, a question that must name a language gives the error message of ovos-workshop. The question about extra languages still answers when you have none, because it names no language.
+The skill speaks each name in the language of the request. `ovos_lang_parser` has no word list that is near Persian, Polish, Russian or Swedish, and `pronounce_lang` then raises `ValueError`. In fa-IR, pl-PL, ru-RU and sv-SE, a question that must name a language gives the error message of ovos-workshop (issue [#105](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/issues/105)). The question about extra languages still answers when you have none, because it names no language.
 
 ## Load and connectivity
 
