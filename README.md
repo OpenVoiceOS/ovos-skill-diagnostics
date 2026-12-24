@@ -29,7 +29,7 @@ Run the command in the environment that runs OpenVoiceOS, then restart OpenVoice
 | "how much memory are you using" | the memory load, then the available memory | "Current memory usage is {memory} percent", then "{memory} available out of {total}" |
 | "how much disk space is left" | the free space on the file system of `/` | "you have {free} free of {total} total" or "{free} free out of {total}" |
 | "tell me your uptime" | the time since the machine started | "I have been running for {uptime}" or "up for {uptime}" |
-| "where am i" | the city in the configuration | "Your location is {location}" |
+| "where am i" | your city | "Your location is {location}" |
 | "what languages do you know" | the configured languages | "My primary language is {lang}" |
 
 In other languages, say for example "qual é o teu kernel" (pt-PT), "Qué kernel tienes" (es-CO) or "welchen Kernel hast du" (de-DE).
@@ -38,13 +38,13 @@ In Persian, Polish, Russian and Swedish, a question that must name a language gi
 
 ## Settings
 
-The skill has no settings of its own. These `mycroft.conf` keys change its answers. The defaults come from [ovos-config](https://github.com/OpenVoiceOS/ovos-config).
+The skill has no settings of its own. These `mycroft.conf` keys change its answers. The defaults are in [`mycroft.conf` of ovos-config](https://github.com/OpenVoiceOS/ovos-config/blob/dev/ovos_config/mycroft.conf).
 
 | Key | Default | Effect |
 | :--- | :--- | :--- |
 | `lang` | `"en-US"` | The primary language that the skill names. |
 | `secondary_langs` | `[]` | The extra languages that the skill names. |
-| `location.city.name` | `"Lawrence"` | The city that the two location questions speak. |
+| `location.city.name` | `"Lawrence"` | The city that the two location questions speak. For an exception, see [Locations](docs/answers.md#locations). |
 
 ## Documentation
 
@@ -52,6 +52,8 @@ The skill has no settings of its own. These `mycroft.conf` keys change its answe
 | :--- | :--- |
 | [Voice commands](docs/voice-commands.md) | Each intent, its dialog files and the languages. |
 | [Where the answers come from](docs/answers.md) | The source of each value and the limits. |
+
+The [technical manual](https://openvoiceos.github.io/beta-technical-manual/skill-manager/) explains how OpenVoiceOS loads a skill and how `skills.blacklisted_skills` stops one.
 
 ## Credits
 

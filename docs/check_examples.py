@@ -174,6 +174,15 @@ check("skill id", f"skill ID is `{skill_id}`" in read("README.md"),
 
 # source calls named in the answers table
 source = read("__init__.py").replace('"', "'")
+
+# settings keys of the README against the names that the skill reads
+reads = {"lang": "self.core_lang", "secondary_langs": "self.secondary_langs",
+         "location.city.name": ".get('location', {}).get('city', {}).get('name')"}
+keys = [row[0].strip("`") for row in table("README.md", "| Key |")]
+check("settings keys", keys == list(reads), f"table {keys} != {list(reads)}")
+for key, code in reads.items():
+    check("settings keys", code in source, f"{key}: {code} is not in __init__.py")
+
 for value, origin in table("docs/answers.md", "| Value | Source |"):
     for name in re.findall(r"`([^`]+)`", origin):
         code = (".get('location', {}).get('city', {}).get('name')"

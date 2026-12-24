@@ -1,7 +1,7 @@
 # Where the answers come from
 <!-- agent-hint
 covers: the call behind each value, the form of the numbers and the limits of each answer.
-source: __init__.py, test/unittests/test_spoken_percent.py, test/unittests/test_new_handlers.py
+source: __init__.py, test/unittests/test_spoken_percent.py, test/end2end/test_effect_spoken_percent.py, test/unittests/test_new_handlers.py
 generated: no
 verify: python3 docs/check_examples.py
 see: voice-commands.md
@@ -46,6 +46,8 @@ The skill calls `psutil.cpu_percent()` with no interval. `psutil` then gives the
 | kab | 3.0 | tlata |
 | kab | 99.9 | 99.9 |
 
+In Kabyle, a CPU load or a memory load with a decimal keeps its digits (issue [#99](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/issues/99)).
+
 A memory size or a disk size is digits with one decimal, and a binary unit: Bytes, Kibibytes, Mebibytes, Gibibytes, Tebibytes, Pebibytes, Exbibytes, Zebibytes or Yobibytes. The unit names are in English in every locale.
 
 With 1 GiB free on a disk of 10 GiB, one of the two en-US answers is:
@@ -64,7 +66,7 @@ The version has three numbers, with no alpha suffix. The skill imports `ovos_cor
 
 "where are you" reads `location.city.name` from the configuration. "where am i" reads `self.location_pretty` of [ovos-workshop](https://github.com/OpenVoiceOS/ovos-workshop), which takes the city from the session.
 
-[ovos-bus-client](https://github.com/OpenVoiceOS/ovos-bus-client) builds that city from the configuration of the device, not from the session. So the two questions speak the same city, and the location of a satellite does not change it. With no location in your configuration, the city is the default of `ovos-config`, Lawrence.
+[ovos-bus-client](https://github.com/OpenVoiceOS/ovos-bus-client) 2.11.3a1 and later builds that city from the configuration of the device, not from the session. So the two questions speak the same city, and the location of a satellite does not change it. An earlier ovos-bus-client takes the city from the location of the session, when the session carries one. With no location in your configuration, the city is the default of `ovos-config`, Lawrence.
 
 ## Language names
 
