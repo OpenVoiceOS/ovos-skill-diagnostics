@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1a5](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/tree/0.5.1a5) (2026-12-28)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/compare/0.5.1a4...0.5.1a5)
+
+**Merged pull requests:**
+
+- refactor: speak the uptime with chronologia [\#111](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/pull/111) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.1a4](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/tree/0.5.1a4) (2026-12-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/compare/0.5.1a3...0.5.1a4)
@@ -457,7 +465,6 @@
 **Merged pull requests:**
 
 - fix: dialog filename [\#4](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/pull/4) ([JarbasAl](https://github.com/JarbasAl))
-- pt-pt/translate [\#3](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/pull/3) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
 
 ## [0.0.1a1](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/tree/0.0.1a1) (2025-03-06)
 
