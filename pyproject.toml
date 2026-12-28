@@ -14,7 +14,7 @@ requires-python = ">=3.11"
 dependencies = [
     "ovos_workshop>=0.0.12",
     "ovos-lang-parser",
-    "chronologia>=0.76.0a1",
+    "chronologia>=0.84.68a1",
     "psutil",
     "numtag>=4.28.0a1",
 ]
