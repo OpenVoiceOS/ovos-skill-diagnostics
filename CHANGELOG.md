@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.2a1](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/tree/0.5.2a1) (2026-12-28)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/compare/0.5.1a5...0.5.2a1)
+
+**Merged pull requests:**
+
+- fix: say a Swedish length of days with "dag" [\#114](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/pull/114) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.1a5](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/tree/0.5.1a5) (2026-12-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/compare/0.5.1a4...0.5.1a5)
@@ -454,17 +462,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/compare/0.0.2a1...V0.0.2)
 
-**Merged pull requests:**
-
-- Release 0.0.2a1 [\#5](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/pull/5) ([github-actions[bot]](https://github.com/apps/github-actions))
-
 ## [0.0.2a1](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/tree/0.0.2a1) (2025-03-06)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/compare/0.0.1a1...0.0.2a1)
-
-**Merged pull requests:**
-
-- fix: dialog filename [\#4](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/pull/4) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.0.1a1](https://github.com/OpenVoiceOS/ovos-skill-diagnostics/tree/0.0.1a1) (2025-03-06)
 
