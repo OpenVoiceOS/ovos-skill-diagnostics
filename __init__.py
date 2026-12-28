@@ -3,8 +3,8 @@ import subprocess
 import time
 
 import psutil
+from chronologia.spoken import spoken_duration
 from ovos_config import Configuration
-from ovos_date_parser import nice_duration
 from ovos_lang_parser import pronounce_lang
 from numtag import spell
 
@@ -58,7 +58,7 @@ class SystemDiagnosticsSkill(OVOSSkill):
     def handle_get_uptime(self, message):
         uptime = time.time() - psutil.boot_time()
         self.speak_dialog("uptime",
-                          {"uptime": nice_duration(uptime, lang=self.lang)})
+                          {"uptime": spoken_duration(self.lang, uptime)})
 
     @intent_handler("query_core_version.intent")
     def handle_get_core_version(self, message):

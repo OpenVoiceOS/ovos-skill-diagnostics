@@ -18,7 +18,7 @@ This page says where each value comes from and what its limits are. The device v
 | CPU load | `psutil.cpu_percent()` |
 | Memory load, available and total | `psutil.virtual_memory()` |
 | Disk space, free and total | `psutil.disk_usage('/')` |
-| Uptime | The time since `psutil.boot_time()`, in words from `nice_duration` of `ovos_date_parser`. |
+| Uptime | The time since `psutil.boot_time()`, in words from `spoken_duration` of `chronologia`. |
 | ovos-core version | `ovos_core.version` |
 | Your city | `self.location_pretty` |
 | City of the device | `location.city.name` of the configuration |
