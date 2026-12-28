@@ -5,8 +5,8 @@ import pytest
 import ovos_skill_diagnostics
 from ovos_skill_diagnostics import SystemDiagnosticsSkill
 
-# Each text joins the words of the CLDR 47 unit patterns (units/long/duration-*) and of the CLDR 47 RBNF
-# cardinals. kab: languagesandnumbers.com, "Counting in Kabyle" for the numerals.
+# The units are those of CLDR (units/long/duration-*), except in kab and the Swedish "dag". The numbers are those of the
+# CLDR RBNF cardinals, except in eu, gl, kab and oc, which have none.
 DAY_TWO_HOURS_FIVE_MINUTES = {
     "ca-ES": "un dia dues hores cinc minuts",
     "da-DK": "en dag to timer fem minutter",
@@ -26,7 +26,7 @@ DAY_TWO_HOURS_FIVE_MINUTES = {
     "pt-BR": "um dia duas horas cinco minutos",
     "pt-PT": "um dia duas horas cinco minutos",
     "ru-RU": "один день два часа пять минут",
-    "sv-SE": "ett dygn två timmar fem minuter",
+    "sv-SE": "en dag två timmar fem minuter",
 }
 
 
